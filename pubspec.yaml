@@ -1,0 +1,25 @@
+name: presta_control
+description: "PrestaControl - gestión de préstamos para prestamistas independientes."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  sqflite: ^2.3.0       # Base de datos SQLite local
+  path: ^1.8.3          # Construir la ruta del archivo .db
+  intl: any             # Formato de moneda en pesos colombianos
+  url_launcher: ^6.2.0  # Abrir WhatsApp para recordatorios
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true

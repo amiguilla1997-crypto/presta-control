@@ -1,0 +1,15 @@
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.idea/
+*.iml
+.metadata
+pubspec.lock
+android/
+ios/
+web/
+linux/
+macos/
+windows/
+test/widget_test.dart
