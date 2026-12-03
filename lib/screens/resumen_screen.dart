@@ -61,29 +61,29 @@ class _ResumenScreenState extends State<ResumenScreen> {
             crossAxisSpacing: 12,
             childAspectRatio: 1.5,
             children: [
-              _Indicador('Capital prestado', pesos(capitalActivo),
+              _Indicador('Plata prestada', pesos(capitalActivo),
                   Icons.account_balance_wallet_outlined, Colors.teal),
               _Indicador('Por cobrar', pesos(porCobrar),
                   Icons.pending_actions_outlined, Colors.indigo),
-              _Indicador('Recaudado', pesos(recaudado),
+              _Indicador('Abonos recibidos', pesos(recaudado),
                   Icons.savings_outlined, Colors.green),
-              _Indicador('En mora', pesos(valorMora),
+              _Indicador('Atrasado', pesos(valorMora),
                   Icons.warning_amber_rounded, Colors.red),
             ],
           ),
           const SizedBox(height: 8),
-          Text('${activos.length} préstamos activos · ${enMora.length} en mora',
+          Text('${activos.length} préstamos activos · ${enMora.length} clientes atrasados',
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodySmall),
           const SizedBox(height: 20),
-          Text('Clientes en mora',
+          Text('Clientes atrasados',
               style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 8),
           if (enMora.isEmpty)
             const Card(
               child: ListTile(
                 leading: Icon(Icons.check_circle, color: Colors.green),
-                title: Text('Nadie está atrasado. ¡Todo al día!'),
+                title: Text('Nadie está atrasado. ¡Todos van al día!'),
               ),
             ),
           ...enMora.map((p) => Card(
@@ -92,7 +92,7 @@ class _ResumenScreenState extends State<ResumenScreen> {
                       backgroundColor: Colors.red,
                       child: Icon(Icons.priority_high, color: Colors.white)),
                   title: Text(p.clienteNombre),
-                  subtitle: Text('Debe ${pesos(p.valorEnMora())} atrasado'),
+                  subtitle: Text('Debe ${pesos(p.valorEnMora())} en cuotas vencidas'),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () async {
                     await Navigator.push(

@@ -75,10 +75,13 @@ class _ClienteFormScreenState extends State<ClienteFormScreen> {
             TextFormField(
               controller: _cedula,
               decoration: const InputDecoration(
-                  labelText: 'Cédula', prefixIcon: Icon(Icons.badge)),
+                  labelText: 'Cédula de ciudadanía', prefixIcon: Icon(Icons.badge)),
               keyboardType: TextInputType.number,
               inputFormatters: soloNumeros,
-              validator: _requerido,
+              // En Colombia la cédula tiene entre 6 y 10 dígitos
+              validator: (v) => (v == null || v.length < 6 || v.length > 10)
+                  ? 'La cédula debe tener entre 6 y 10 dígitos'
+                  : null,
             ),
             const SizedBox(height: 12),
             TextFormField(
@@ -87,14 +90,18 @@ class _ClienteFormScreenState extends State<ClienteFormScreen> {
                   labelText: 'Celular (10 dígitos)', prefixIcon: Icon(Icons.phone)),
               keyboardType: TextInputType.phone,
               inputFormatters: soloNumeros,
-              validator: (v) =>
-                  (v == null || v.length != 10) ? 'Debe tener 10 dígitos' : null,
+              // Los celulares en Colombia tienen 10 dígitos y empiezan por 3
+              validator: (v) {
+                if (v == null || v.length != 10) return 'Debe tener 10 dígitos';
+                if (!v.startsWith('3')) return 'Un celular colombiano empieza por 3';
+                return null;
+              },
             ),
             const SizedBox(height: 12),
             TextFormField(
               controller: _direccion,
               decoration: const InputDecoration(
-                  labelText: 'Dirección (opcional)', prefixIcon: Icon(Icons.home)),
+                  labelText: 'Dirección y barrio (opcional)', prefixIcon: Icon(Icons.home)),
             ),
             const SizedBox(height: 24),
             FilledButton.icon(

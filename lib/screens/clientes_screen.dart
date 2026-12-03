@@ -100,7 +100,7 @@ class _ClientesScreenState extends State<ClientesScreen> {
                         leading: CircleAvatar(
                             child: Text(c.nombre[0].toUpperCase())),
                         title: Text(c.nombre),
-                        subtitle: Text('CC ${c.cedula} · ${c.telefono}'),
+                        subtitle: Text('C.C. ${c.cedula} · Cel. ${c.telefono}'),
                         onTap: () => _abrirFormulario(c),
                         trailing: IconButton(
                           icon: const Icon(Icons.delete_outline),

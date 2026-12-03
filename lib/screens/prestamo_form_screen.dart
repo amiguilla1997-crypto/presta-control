@@ -113,9 +113,11 @@ class _PrestamoFormScreenState extends State<PrestamoFormScreen> {
             const SizedBox(height: 12),
             TextFormField(
               controller: _monto,
-              decoration: const InputDecoration(
-                  labelText: 'Monto prestado',
-                  prefixIcon: Icon(Icons.attach_money)),
+              decoration: InputDecoration(
+                  labelText: 'Valor del préstamo',
+                  prefixIcon: const Icon(Icons.attach_money),
+                  // Muestra el valor con puntos de miles mientras se escribe
+                  helperText: _montoValor > 0 ? pesos(_montoValor) : null),
               keyboardType: TextInputType.number,
               inputFormatters: soloNumeros,
               validator: (v) => (double.tryParse(v ?? '') ?? 0) <= 0
@@ -128,7 +130,7 @@ class _PrestamoFormScreenState extends State<PrestamoFormScreen> {
                 child: TextFormField(
                   controller: _tasa,
                   decoration: const InputDecoration(
-                      labelText: 'Interés mensual %', prefixIcon: Icon(Icons.percent)),
+                      labelText: 'Interés % M.V.', prefixIcon: Icon(Icons.percent)),
                   keyboardType:
                       const TextInputType.numberWithOptions(decimal: true),
                   validator: (v) => double.tryParse(
@@ -143,7 +145,7 @@ class _PrestamoFormScreenState extends State<PrestamoFormScreen> {
                 child: TextFormField(
                   controller: _cuotas,
                   decoration: const InputDecoration(
-                      labelText: 'N.º de cuotas', prefixIcon: Icon(Icons.numbers)),
+                      labelText: 'Número de cuotas', prefixIcon: Icon(Icons.numbers)),
                   keyboardType: TextInputType.number,
                   inputFormatters: soloNumeros,
                   validator: (v) =>
@@ -155,9 +157,10 @@ class _PrestamoFormScreenState extends State<PrestamoFormScreen> {
             DropdownButtonFormField<int>(
               value: _frecuenciaDias,
               decoration: const InputDecoration(
-                  labelText: 'Frecuencia de pago',
+                  labelText: 'Forma de pago',
                   prefixIcon: Icon(Icons.repeat)),
               items: const [
+                DropdownMenuItem(value: 1, child: Text('Diaria')),
                 DropdownMenuItem(value: 7, child: Text('Semanal')),
                 DropdownMenuItem(value: 15, child: Text('Quincenal')),
                 DropdownMenuItem(value: 30, child: Text('Mensual')),
@@ -194,14 +197,14 @@ class _PrestamoFormScreenState extends State<PrestamoFormScreen> {
                           ]),
                           const SizedBox(height: 8),
                           Text(
-                              'El máximo legal es ${tasaMaxMensual.toStringAsFixed(2)} % mensual '
-                              '(${_usuraEA.toStringAsFixed(2)} % EA). Cobrar más es un delito en Colombia. '
+                              'El máximo legal es ${tasaMaxMensual.toStringAsFixed(2)} % M.V. '
+                              '(${_usuraEA.toStringAsFixed(2)} % E.A.). Cobrar más es delito de usura en Colombia. '
                               'Baja la tasa para poder registrar el préstamo.'),
                         ],
                       )
                     : Column(
                         children: [
-                          _fila('Interés total', pesos(total - _montoValor)),
+                          _fila('Intereses', pesos(total - _montoValor)),
                           _fila('Total a pagar', pesos(total)),
                           _fila(
                               'Valor de cada cuota',
@@ -210,7 +213,7 @@ class _PrestamoFormScreenState extends State<PrestamoFormScreen> {
                                   : 0)),
                           const Divider(),
                           Text(
-                              'Tasa máxima legal: ${tasaMaxMensual.toStringAsFixed(2)} % mensual',
+                              'Tasa máxima legal (usura): ${tasaMaxMensual.toStringAsFixed(2)} % M.V.',
                               style: Theme.of(context).textTheme.bodySmall),
                         ],
                       ),

@@ -72,7 +72,7 @@ class _PrestamosScreenState extends State<PrestamosScreen> {
             child: Row(children: [
               _chip('Todos', null),
               _chip('Al día', EstadoPrestamo.alDia),
-              _chip('En mora', EstadoPrestamo.enMora),
+              _chip('Atrasados', EstadoPrestamo.enMora),
               _chip('Pagados', EstadoPrestamo.pagado),
             ]),
           ),
@@ -116,12 +116,12 @@ class _PrestamosScreenState extends State<PrestamosScreen> {
                                   ]),
                                   const SizedBox(height: 4),
                                   Text(
-                                      '${pesos(p.monto)} · ${p.numCuotas} cuotas ${p.frecuenciaTexto.toLowerCase()}es · ${p.tasaMensual}% mensual'),
+                                      '${pesos(p.monto)} · ${p.numCuotas} cuotas ${p.frecuenciaPlural} · ${p.tasaMensual} % M.V.'),
                                   const SizedBox(height: 8),
                                   LinearProgressIndicator(value: progreso),
                                   const SizedBox(height: 4),
                                   Text(
-                                      'Pagado ${pesos(p.pagado)} de ${pesos(p.totalAPagar)}',
+                                      'Abonado ${pesos(p.pagado)} de ${pesos(p.totalAPagar)}',
                                       style:
                                           Theme.of(context).textTheme.bodySmall),
                                 ],

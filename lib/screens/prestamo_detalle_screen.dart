@@ -48,14 +48,14 @@ class _PrestamoDetalleScreenState extends State<PrestamoDetalleScreen> {
     final valor = await showDialog<double>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Registrar pago'),
+        title: const Text('Registrar abono'),
         content: TextField(
           controller: ctrl,
           autofocus: true,
           keyboardType: TextInputType.number,
           inputFormatters: [FilteringTextInputFormatter.digitsOnly],
           decoration: InputDecoration(
-              labelText: 'Valor recibido',
+              labelText: 'Valor del abono',
               helperText: 'Saldo pendiente: ${pesos(p.saldo)}'),
         ),
         actions: [
@@ -73,7 +73,7 @@ class _PrestamoDetalleScreenState extends State<PrestamoDetalleScreen> {
     if (valor > p.saldo + 1) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text('El pago no puede ser mayor al saldo (${pesos(p.saldo)})')));
+          content: Text('El abono no puede ser mayor al saldo (${pesos(p.saldo)})')));
       return;
     }
     await DbHelper.instance.insertarPago(
@@ -86,11 +86,12 @@ class _PrestamoDetalleScreenState extends State<PrestamoDetalleScreen> {
     final p = _p!;
     final proxima = p.cuotasVencidas() + 1;
     final mensaje = p.estado() == EstadoPrestamo.enMora
-        ? 'Hola ${p.clienteNombre}, te recuerdo que tienes un valor pendiente de '
-            '${pesos(p.valorEnMora())} en tu préstamo. Saldo total: ${pesos(p.saldo)}. ¡Gracias!'
-        : 'Hola ${p.clienteNombre}, te recuerdo que tu próxima cuota de '
+        ? 'Buen día, ${p.clienteNombre}. Le recuerdo que tiene cuotas atrasadas por '
+            '${pesos(p.valorEnMora())}. El saldo total de su préstamo es ${pesos(p.saldo)}. '
+            'Quedo atento a su abono. ¡Muchas gracias!'
+        : 'Buen día, ${p.clienteNombre}. Le recuerdo que su próxima cuota de '
             '${pesos(p.valorCuota)} vence el '
-            '${fecha(Calculos.fechaCuota(p.fechaInicio, p.frecuenciaDias, proxima))}. ¡Gracias!';
+            '${fecha(Calculos.fechaCuota(p.fechaInicio, p.frecuenciaDias, proxima))}. ¡Muchas gracias!';
     // wa.me requiere el número con indicativo de país (57 = Colombia).
     final url = Uri.parse(
         'https://wa.me/57${p.clienteTelefono}?text=${Uri.encodeComponent(mensaje)}');
@@ -107,7 +108,7 @@ class _PrestamoDetalleScreenState extends State<PrestamoDetalleScreen> {
       builder: (ctx) => AlertDialog(
         title: const Text('Eliminar préstamo'),
         content: const Text(
-            'Se borrará el préstamo y todos sus pagos. Esta acción no se puede deshacer.'),
+            'Se borrará el préstamo y todos sus abonos. Esta acción no se puede deshacer.'),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(ctx, false),
@@ -147,7 +148,7 @@ class _PrestamoDetalleScreenState extends State<PrestamoDetalleScreen> {
           : FloatingActionButton.extended(
               onPressed: _registrarPago,
               icon: const Icon(Icons.payments),
-              label: const Text('Registrar pago'),
+              label: const Text('Registrar abono'),
             ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
@@ -172,15 +173,15 @@ class _PrestamoDetalleScreenState extends State<PrestamoDetalleScreen> {
                       value: (p.pagado / p.totalAPagar).clamp(0.0, 1.0),
                       minHeight: 8),
                   const SizedBox(height: 12),
-                  _dato('Monto prestado', pesos(p.monto)),
-                  _dato('Interés', '${p.tasaMensual} % mensual'),
+                  _dato('Valor prestado', pesos(p.monto)),
+                  _dato('Interés', '${p.tasaMensual} % M.V.'),
                   _dato('Total a pagar', pesos(p.totalAPagar)),
                   _dato('Cuota ${p.frecuenciaTexto.toLowerCase()}',
                       '${pesos(p.valorCuota)} x ${p.numCuotas}'),
-                  _dato('Pagado', pesos(p.pagado)),
+                  _dato('Abonado', pesos(p.pagado)),
                   _dato('Fecha del préstamo', fecha(p.fechaInicio)),
                   if (estado == EstadoPrestamo.enMora)
-                    _dato('Valor en mora', pesos(p.valorEnMora()),
+                    _dato('Cuotas vencidas sin pagar', pesos(p.valorEnMora()),
                         color: Colors.red),
                 ],
               ),
@@ -223,12 +224,12 @@ class _PrestamoDetalleScreenState extends State<PrestamoDetalleScreen> {
           const SizedBox(height: 16),
 
           // ---- Historial de pagos ----
-          Text('Pagos recibidos (${_pagos.length})',
+          Text('Abonos recibidos (${_pagos.length})',
               style: Theme.of(context).textTheme.titleMedium),
           if (_pagos.isEmpty)
             const Padding(
               padding: EdgeInsets.all(16),
-              child: Text('Aún no hay pagos registrados'),
+              child: Text('Aún no hay abonos registrados'),
             ),
           ..._pagos.map((pago) => Card(
                 child: ListTile(
@@ -237,7 +238,7 @@ class _PrestamoDetalleScreenState extends State<PrestamoDetalleScreen> {
                   subtitle: Text(fecha(pago.fecha)),
                   trailing: IconButton(
                     icon: const Icon(Icons.undo),
-                    tooltip: 'Anular pago',
+                    tooltip: 'Anular abono',
                     onPressed: () async {
                       await DbHelper.instance.eliminarPago(pago.id!);
                       _cargar();

@@ -56,7 +56,7 @@ class _AjustesScreenState extends State<AjustesScreen> {
             controller: _ctrl,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             decoration: const InputDecoration(
-              labelText: 'Tasa de usura (% efectivo anual)',
+              labelText: 'Tasa de usura (% E.A.)',
               border: OutlineInputBorder(),
             ),
             onChanged: (_) => setState(() {}),
@@ -64,7 +64,7 @@ class _AjustesScreenState extends State<AjustesScreen> {
           const SizedBox(height: 8),
           if (v != null && v > 0)
             Text(
-                'Equivale a ${Calculos.tasaMensualDesdeEA(v).toStringAsFixed(2)} % mensual'),
+                'Equivale a ${Calculos.tasaMensualDesdeEA(v).toStringAsFixed(2)} % M.V. (mes vencido)'),
           const SizedBox(height: 24),
           FilledButton(onPressed: _guardar, child: const Text('Guardar')),
         ],

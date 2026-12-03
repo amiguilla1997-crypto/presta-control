@@ -19,11 +19,16 @@ class ChipEstado extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final (texto, color) = switch (estado) {
-      EstadoPrestamo.alDia => ('Al día', Colors.green),
-      EstadoPrestamo.enMora => ('En mora', Colors.red),
-      EstadoPrestamo.pagado => ('Pagado', Colors.blueGrey),
-    };
+    // Texto y color según el estado
+    String texto = 'Al día';
+    MaterialColor color = Colors.green;
+    if (estado == EstadoPrestamo.enMora) {
+      texto = 'Atrasado';
+      color = Colors.red;
+    } else if (estado == EstadoPrestamo.pagado) {
+      texto = 'Cancelado';
+      color = Colors.blueGrey;
+    }
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(

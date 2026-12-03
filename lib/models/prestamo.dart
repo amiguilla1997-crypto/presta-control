@@ -7,7 +7,7 @@ class Prestamo {
   final double monto; // capital prestado
   final double tasaMensual; // % de interés mensual
   final int numCuotas;
-  final int frecuenciaDias; // 7 = semanal, 15 = quincenal, 30 = mensual
+  final int frecuenciaDias; // 1 = diaria, 7 = semanal, 15 = quincenal, 30 = mensual
   final DateTime fechaInicio;
 
   // Campos que no se guardan en la tabla: vienen de la consulta con JOIN.
@@ -60,11 +60,20 @@ class Prestamo {
     return debe > 0 ? debe : 0;
   }
 
-  String get frecuenciaTexto => switch (frecuenciaDias) {
-        7 => 'Semanal',
-        15 => 'Quincenal',
-        _ => 'Mensual',
-      };
+  String get frecuenciaTexto {
+    if (frecuenciaDias == 1) return 'Diaria';
+    if (frecuenciaDias == 7) return 'Semanal';
+    if (frecuenciaDias == 15) return 'Quincenal';
+    return 'Mensual';
+  }
+
+  /// Para frases como "8 cuotas semanales".
+  String get frecuenciaPlural {
+    if (frecuenciaDias == 1) return 'diarias';
+    if (frecuenciaDias == 7) return 'semanales';
+    if (frecuenciaDias == 15) return 'quincenales';
+    return 'mensuales';
+  }
 
   Map<String, dynamic> toMap() => {
         'id': id,
