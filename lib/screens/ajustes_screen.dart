@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/db_helper.dart';
 import '../services/calculos.dart';
+import '../widgets/formato.dart';
 
 /// Permite actualizar la tasa de usura que certifica la Superfinanciera cada mes.
 class AjustesScreen extends StatefulWidget {
@@ -64,7 +65,7 @@ class _AjustesScreenState extends State<AjustesScreen> {
           const SizedBox(height: 8),
           if (v != null && v > 0)
             Text(
-                'Equivale a ${Calculos.tasaMensualDesdeEA(v).toStringAsFixed(2)} % M.V. (mes vencido)'),
+                'Equivale a ${porcentaje(Calculos.tasaMensualDesdeEA(v))} M.V. (mes vencido)'),
           const SizedBox(height: 24),
           FilledButton(onPressed: _guardar, child: const Text('Guardar')),
         ],

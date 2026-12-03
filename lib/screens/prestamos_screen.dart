@@ -116,7 +116,7 @@ class _PrestamosScreenState extends State<PrestamosScreen> {
                                   ]),
                                   const SizedBox(height: 4),
                                   Text(
-                                      '${pesos(p.monto)} · ${p.numCuotas} cuotas ${p.frecuenciaPlural} · ${p.tasaMensual} % M.V.'),
+                                      '${pesos(p.monto)} · ${p.numCuotas} cuotas ${p.frecuenciaPlural} · ${porcentaje(p.tasaMensual)} M.V.'),
                                   const SizedBox(height: 8),
                                   LinearProgressIndicator(value: progreso),
                                   const SizedBox(height: 4),

@@ -4,10 +4,15 @@ import 'package:intl/intl.dart';
 import '../services/calculos.dart';
 
 /// Funciones de ayuda para mostrar datos de forma uniforme en toda la app.
-final _moneda =
-    NumberFormat.currency(locale: 'es_CO', symbol: '\$', decimalDigits: 0);
+// En Colombia se escribe "$ 40.500": signo adelante y punto de miles.
+final _miles = NumberFormat('#,##0', 'es_CO');
 
-String pesos(double valor) => _moneda.format(valor);
+String pesos(double valor) => '\$ ${_miles.format(valor)}';
+
+// Porcentajes con coma decimal y sin ceros de más: 2 -> "2", 2.1 -> "2,1".
+final _decimal = NumberFormat('#,##0.##', 'es_CO');
+
+String porcentaje(double valor) => '${_decimal.format(valor)} %';
 
 String fecha(DateTime f) =>
     '${f.day.toString().padLeft(2, '0')}/${f.month.toString().padLeft(2, '0')}/${f.year}';

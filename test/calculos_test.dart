@@ -53,6 +53,11 @@ void main() {
           4);
     });
 
+    test('Cuotas mensuales caen el mismo día de cada mes', () {
+      final f = Calculos.fechaCuota(DateTime(2026, 12, 2), 30, 2);
+      expect(f, DateTime(2027, 2, 2));
+    });
+
     test('Debe 2 cuotas y pagó 1 → en mora', () {
       expect(
           Calculos.estado(

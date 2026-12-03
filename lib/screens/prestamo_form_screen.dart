@@ -197,8 +197,8 @@ class _PrestamoFormScreenState extends State<PrestamoFormScreen> {
                           ]),
                           const SizedBox(height: 8),
                           Text(
-                              'El máximo legal es ${tasaMaxMensual.toStringAsFixed(2)} % M.V. '
-                              '(${_usuraEA.toStringAsFixed(2)} % E.A.). Cobrar más es delito de usura en Colombia. '
+                              'El máximo legal es ${porcentaje(tasaMaxMensual)} M.V. '
+                              '(${porcentaje(_usuraEA)} E.A.). Cobrar más es delito de usura en Colombia. '
                               'Baja la tasa para poder registrar el préstamo.'),
                         ],
                       )
@@ -213,7 +213,7 @@ class _PrestamoFormScreenState extends State<PrestamoFormScreen> {
                                   : 0)),
                           const Divider(),
                           Text(
-                              'Tasa máxima legal (usura): ${tasaMaxMensual.toStringAsFixed(2)} % M.V.',
+                              'Tasa máxima legal (usura): ${porcentaje(tasaMaxMensual)} M.V.',
                               style: Theme.of(context).textTheme.bodySmall),
                         ],
                       ),

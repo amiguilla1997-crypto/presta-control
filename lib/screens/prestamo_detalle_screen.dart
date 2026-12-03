@@ -84,7 +84,9 @@ class _PrestamoDetalleScreenState extends State<PrestamoDetalleScreen> {
   /// Abre WhatsApp con un mensaje de recordatorio ya escrito.
   Future<void> _recordatorioWhatsApp() async {
     final p = _p!;
-    final proxima = p.cuotasVencidas() + 1;
+    // La próxima cuota es la primera que todavía no está cubierta por los abonos.
+    int proxima = ((p.pagado + 1) ~/ p.valorCuota) + 1;
+    if (proxima > p.numCuotas) proxima = p.numCuotas;
     final mensaje = p.estado() == EstadoPrestamo.enMora
         ? 'Buen día, ${p.clienteNombre}. Le recuerdo que tiene cuotas atrasadas por '
             '${pesos(p.valorEnMora())}. El saldo total de su préstamo es ${pesos(p.saldo)}. '
@@ -174,7 +176,7 @@ class _PrestamoDetalleScreenState extends State<PrestamoDetalleScreen> {
                       minHeight: 8),
                   const SizedBox(height: 12),
                   _dato('Valor prestado', pesos(p.monto)),
-                  _dato('Interés', '${p.tasaMensual} % M.V.'),
+                  _dato('Interés', '${porcentaje(p.tasaMensual)} M.V.'),
                   _dato('Total a pagar', pesos(p.totalAPagar)),
                   _dato('Cuota ${p.frecuenciaTexto.toLowerCase()}',
                       '${pesos(p.valorCuota)} x ${p.numCuotas}'),

@@ -41,22 +41,32 @@ class Calculos {
   static bool superaUsura(double tasaMensual, double usuraEA) =>
       tasaMensual > tasaMensualDesdeEA(usuraEA);
 
-  /// Cuántas cuotas ya deberían estar pagadas a la fecha [hoy].
-  /// La primera cuota vence un periodo después de la fecha de inicio.
+  /// Cuántas cuotas ya deberían estar pagadas a la fecha [hoy]:
+  /// se cuentan las cuotas cuya fecha de pago ya llegó.
   static int cuotasVencidas({
     required DateTime fechaInicio,
     required int frecuenciaDias,
     required int numCuotas,
     required DateTime hoy,
   }) {
-    final dias = hoy.difference(fechaInicio).inDays;
-    if (dias < frecuenciaDias) return 0;
-    return min(numCuotas, dias ~/ frecuenciaDias);
+    int vencidas = 0;
+    for (int n = 1; n <= numCuotas; n++) {
+      if (!fechaCuota(fechaInicio, frecuenciaDias, n).isAfter(hoy)) {
+        vencidas++;
+      }
+    }
+    return vencidas;
   }
 
-  /// Fecha de vencimiento de la cuota número [n] (empieza en 1).
-  static DateTime fechaCuota(DateTime fechaInicio, int frecuenciaDias, int n) =>
-      fechaInicio.add(Duration(days: frecuenciaDias * n));
+  /// Fecha de pago de la cuota número [n] (empieza en 1).
+  /// Las mensuales caen el mismo día de cada mes (ej. el 2 de cada mes);
+  /// las demás se cuentan en días (1, 7 o 15).
+  static DateTime fechaCuota(DateTime fechaInicio, int frecuenciaDias, int n) {
+    if (frecuenciaDias == 30) {
+      return DateTime(fechaInicio.year, fechaInicio.month + n, fechaInicio.day);
+    }
+    return fechaInicio.add(Duration(days: frecuenciaDias * n));
+  }
 
   /// Determina si el préstamo está pagado, al día o en mora.
   static EstadoPrestamo estado({
